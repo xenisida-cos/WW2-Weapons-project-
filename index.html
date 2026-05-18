@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="slides-format" content="viewport">
+    <title>Озброєння Другої світової війни</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --color-bg: #0d0c0a;
+            --color-bg-deep: #070605;
+            --color-surface: #1a1814;
+            --color-text: #e8e0d0;
+            --color-text-secondary: #b8a990;
+            --color-text-muted: #7a6e5e;
+            --color-accent-1: #c9922a;
+            --color-accent-2: #e8c87a;
+            --color-accent-3: #8b5e1a;
+            --color-glass-bg: rgba(255,255,255,0.05);
+            --color-glass-border: rgba(200,160,80,0.15);
+            --color-vignette: rgba(0,0,0,0.55);
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Work Sans', sans-serif;
+        }
+    </style>
+
+    <style>
+        :root {
+            --color-bg: #0d0c0a;
+            --color-text: #e8e0d0;
+            --glow-color-rgb: 201,146,42;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { background: var(--color-bg); overflow: hidden; height: 100vh; width: 100vw; }
+        body { font-family: 'Work Sans', sans-serif; color: var(--color-text); }
+
+        .deck { width: 100vw; height: 100vh; position: relative; }
+        .slide {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--color-bg);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; transform: scale(0.96);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+            pointer-events: none; overflow: hidden;
+        }
+        .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+        .slide > .content {
+            position: relative; z-index: 2;
+            width: 100%; max-width: 1100px;
+            padding: clamp(1.5rem, 4vw, 3.5rem);
+        }
+
+        .nav-controls {
+            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+            display: flex; align-items: center; gap: 14px; z-index: 100;
+            background: rgba(30,24,14,0.85); backdrop-filter: blur(12px);
+            padding: 10px 22px; border-radius: 40px;
+            border: 1px solid rgba(200,160,80,0.2);
+        }
+        .nav-btn {
+            width: 38px; height: 38px; border: none;
+            background: rgba(201,146,42,0.12); color: #c9922a;
+            border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.25s, transform 0.2s;
+        }
+        .nav-btn:hover { background: rgba(201,146,42,0.25); transform: scale(1.08); }
+        .slide-dots { display: flex; gap: 7px; }
+        .dot {
+            width: 9px; height: 9px; border-radius: 50%;
+            background: rgba(200,160,80,0.2); cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .dot.active { background: #c9922a; transform: scale(1.35); }
+        .slide-counter { font-size: 0.78rem; color: #7a6e5e; min-width: 38px; text-align: center; }
+
+        .reveal { opacity: 0; transform: translateY(18px); }
+
+        @keyframes float-slow {
+            0%   { transform: translate(0,0) scale(1); }
+            25%  { transform: translate(55px,-45px) scale(1.1); }
+            50%  { transform: translate(-35px,35px) scale(0.92); }
+            75%  { transform: translate(45px,18px) scale(1.06); }
+            100% { transform: translate(0,0) scale(1); }
+        }
+        @keyframes float-drift {
+            0%   { transform: translate(0,0) scale(1) rotate(0deg); }
+            33%  { transform: translate(-45px,-55px) scale(1.13) rotate(3deg); }
+            66%  { transform: translate(38px,28px) scale(0.9) rotate(-2deg); }
+            100% { transform: translate(0,0) scale(1) rotate(0deg); }
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)} }
+        .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(75px); animation: float-slow 10s ease-in-out infinite; }
+        .blob:nth-child(2) { animation: float-drift 14s ease-in-out infinite; }
+        .blob:nth-child(3) { animation: float-slow 18s ease-in-out infinite reverse; }
+
+        .slide::before {
+            content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+            background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            background-repeat:repeat; background-size:256px; opacity:0.025; mix-blend-mode:overlay;
+        }
+        .slide::after {
+            content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+            background:radial-gradient(ellipse at center, transparent 50%, var(--color-vignette) 100%);
+        }
+
+        @keyframes glow-pulse {
+            0%,100%{text-shadow:0 0 20px rgba(201,146,42,0.5),0 0 40px rgba(201,146,42,0.2);}
+            50%{text-shadow:0 0 30px rgba(201,146,42,0.8),0 0 60px rgba(201,146,42,0.3);}
+        }
+        .stat-glow { animation: glow-pulse 3s ease-in-out infinite; }
+        .text-glow  { text-shadow:0 0 20px rgba(201,146,42,0.5),0 0 40px rgba(201,146,42,0.2); }
+
+        canvas.pcv { position:absolute; inset:0; z-index:1; }
+
+        .glass-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(200,160,80,0.15);
+            border-radius: 14px;
+            padding: clamp(1rem,2vw,1.5rem);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .glass-card:hover { transform: translateY(-4px); box-shadow:0 8px 30px rgba(201,146,42,0.15); }
+
+        .gold-line { height: 2px; background: linear-gradient(90deg,transparent,#c9922a,transparent); margin: 0.75rem 0; }
+
+        .bar-track { background:rgba(255,255,255,0.07); border-radius:99px; height:10px; overflow:hidden; }
+        .bar-fill { height:100%; background:linear-gradient(90deg,#c9922a,#e8c87a); border-radius:99px; width:0%; transition: width 0.7s ease; }
+
+        #spotlight { position:fixed; inset:0; z-index:99; pointer-events:none; }
+
+        .slide-badge {
+            display:inline-block; font-size:0.7rem; font-weight:600; letter-spacing:0.1em;
+            text-transform:uppercase; background:rgba(201,146,42,0.18); color:#e8c87a;
+            border:1px solid rgba(201,146,42,0.3); border-radius:99px;
+            padding:3px 12px; margin-bottom:0.8rem;
+        }
+        .category-tag {
+            font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase;
+            color:#c9922a; margin-bottom:0.4rem;
+        }
+    </style>
+</head>
+<body>
+
+<div id="spotlight"></div>
+
+<div class="deck">
+
+<!-- SLIDE 1: ТИТУЛЬНА -->
+<div class="slide slide-1 active" data-slide="1">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:500px;height:500px;top:-120px;right:-80px;background:#c9922a;opacity:0.14;"></div>
+        <div class="blob" style="width:320px;height:320px;bottom:-80px;left:-60px;background:#8b5e1a;opacity:0.12;"></div>
+        <div class="blob" style="width:200px;height:200px;top:45%;left:10%;background:#e8c87a;opacity:0.09;"></div>
+    </div>
+    <canvas class="pcv" id="pc1"></canvas>
+    <div class="content text-center">
+        <div class="text-[96px] mb-4" style="animation:float 3s ease-in-out infinite;">⚔️</div>
+        <div class="slide-badge reveal">Всесвітня Історія · Презентація</div>
+        <h1 class="font-display reveal" style="font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:900;background:linear-gradient(135deg,#c9922a,#e8c87a,#c9922a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;margin-bottom:1rem;">
+            Озброєння Другої<br>Світової Війни
+        </h1>
+        <p class="reveal" style="font-size:clamp(0.85rem,1.4vw,1.1rem);color:#b8a990;letter-spacing:0.25em;text-transform:uppercase;font-weight:400;">1939 — 1945 · Зброя, що змінила світ</p>
+    </div>
+</div>
+
+<!-- SLIDE 2: ЗМІСТ -->
+<div class="slide slide-2" data-slide="2">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:350px;height:350px;top:-80px;right:-60px;background:#c9922a;opacity:0.08;"></div>
+        <div class="blob" style="width:250px;height:250px;bottom:-60px;left:-40px;background:#8b5e1a;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Зміст</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:#e8c87a;margin-bottom:1.5rem;">Що ми розглянемо</h2>
+        <div class="gold-line reveal"></div>
+        <div class="grid grid-cols-2 gap-4 mt-5 reveal" style="gap:16px;">
+            <div class="glass-card flex items-start gap-3">
+                <span style="font-size:1.8rem;flex-shrink:0;">🔫</span>
+                <div><div class="category-tag">Розділ 1</div><div style="font-size:0.95rem;color:#e8e0d0;font-weight:500;">Стрілецька зброя</div><div style="font-size:0.78rem;color:#7a6e5e;margin-top:3px;">Автомати, гвинтівки, пістолети</div></div>
+            </div>
+            <div class="glass-card flex items-start gap-3">
+                <span style="font-size:1.8rem;flex-shrink:0;">💣</span>
+                <div><div class="category-tag">Розділ 2</div><div style="font-size:0.95rem;color:#e8e0d0;font-weight:500;">Артилерія</div><div style="font-size:0.78rem;color:#7a6e5e;margin-top:3px;">Гармати, міномети, РСЗО</div></div>
+            </div>
+            <div class="glass-card flex items-start gap-3">
+                <span style="font-size:1.8rem;flex-shrink:0;">🛡️</span>
+                <div><div class="category-tag">Розділ 3</div><div style="font-size:0.95rem;color:#e8e0d0;font-weight:500;">Бронетехніка</div><div style="font-size:0.78rem;color:#7a6e5e;margin-top:3px;">Танки, БТР, самохідки</div></div>
+            </div>
+            <div class="glass-card flex items-start gap-3">
+                <span style="font-size:1.8rem;flex-shrink:0;">✈️</span>
+                <div><div class="category-tag">Розділ 4</div><div style="font-size:0.95rem;color:#e8e0d0;font-weight:500;">Авіація</div><div style="font-size:0.78rem;color:#7a6e5e;margin-top:3px;">Винищувачі, бомбардувальники</div></div>
+            </div>
+            <div class="glass-card flex items-start gap-3">
+                <span style="font-size:1.8rem;flex-shrink:0;">⚓</span>
+                <div><div class="category-tag">Розділ 5</div><div style="font-size:0.95rem;color:#e8e0d0;font-weight:500;">Військово-морський флот</div><div style="font-size:0.78rem;color:#7a6e5e;margin-top:3px;">Лінкори, підводні човни</div></div>
+            </div>
+            <div class="glass-card flex items-start gap-3">
+                <span style="font-size:1.8rem;flex-shrink:0;">☢️</span>
+                <div><div class="category-tag">Розділ 6</div><div style="font-size:0.95rem;color:#e8e0d0;font-weight:500;">Зброя масового ураження</div><div style="font-size:0.78rem;color:#7a6e5e;margin-top:3px;">Атомна бомба, хімічна зброя</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: СТРІЛЕЦЬКА ЗБРОЯ -->
+<div class="slide slide-3" data-slide="3">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:400px;height:400px;top:-100px;left:-80px;background:#c9922a;opacity:0.09;"></div>
+        <div class="blob" style="width:280px;height:280px;bottom:-60px;right:-50px;background:#e8c87a;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Розділ 1</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:0.4rem;">🔫 Стрілецька зброя</h2>
+        <p class="reveal" style="font-size:0.85rem;color:#7a6e5e;margin-bottom:1.2rem;">Основна зброя піхоти — від окопів до штурму міст</p>
+        <div class="gold-line reveal" style="margin-bottom:1rem;"></div>
+        <div class="grid reveal" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+            <div class="glass-card">
+                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#c9922a;font-weight:600;margin-bottom:6px;">🇩🇪 Німеччина</div>
+                <div style="font-weight:600;color:#e8e0d0;font-size:0.9rem;margin-bottom:4px;">MP-40</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Пістолет-кулемет, 9 мм. Масово використовувався в 1940–45 рр. Темп стрільби: 500 постр./хв.</div>
+                <div class="bar-track mt-3"><div class="bar-fill" data-width="82"></div></div>
+                <div style="font-size:0.65rem;color:#7a6e5e;margin-top:3px;">Поширеність: 82%</div>
+            </div>
+            <div class="glass-card">
+                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#c9922a;font-weight:600;margin-bottom:6px;">🇷🇺 СРСР</div>
+                <div style="font-weight:600;color:#e8e0d0;font-size:0.9rem;margin-bottom:4px;">ППШ-41</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Пістолет-кулемет, 7,62 мм. Вироблено ~6 млн шт. Барабанний магазин на 71 патрон.</div>
+                <div class="bar-track mt-3"><div class="bar-fill" data-width="91"></div></div>
+                <div style="font-size:0.65rem;color:#7a6e5e;margin-top:3px;">Поширеність: 91%</div>
+            </div>
+            <div class="glass-card">
+                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#c9922a;font-weight:600;margin-bottom:6px;">🇺🇸 США</div>
+                <div style="font-weight:600;color:#e8e0d0;font-size:0.9rem;margin-bottom:4px;">M1 Garand</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Самозарядна гвинтівка, .30-06. Перша напівавтоматична гвинтівка армії. Ген. Паттон назвав її "найкращою".</div>
+                <div class="bar-track mt-3"><div class="bar-fill" data-width="75"></div></div>
+                <div style="font-size:0.65rem;color:#7a6e5e;margin-top:3px;">Поширеність: 75%</div>
+            </div>
+            <div class="glass-card">
+                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#c9922a;font-weight:600;margin-bottom:6px;">🇩🇪 Третій Рейх</div>
+                <div style="font-weight:600;color:#e8e0d0;font-size:0.9rem;margin-bottom:4px;">Kar 98k</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Магазинна гвинтівка, 7,92 мм. Стандартна зброя Вермахту. Вироблено понад 14 млн шт.</div>
+                <div class="bar-track mt-3"><div class="bar-fill" data-width="95"></div></div>
+                <div style="font-size:0.65rem;color:#7a6e5e;margin-top:3px;">Поширеність: 95%</div>
+            </div>
+            <div class="glass-card">
+                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#c9922a;font-weight:600;margin-bottom:6px;">🇬🇧 Британія</div>
+                <div style="font-weight:600;color:#e8e0d0;font-size:0.9rem;margin-bottom:4px;">Sten</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Пістолет-кулемет, 9 мм. Дешевий у виробництві — $10. Широко використовувався підпіллям.</div>
+                <div class="bar-track mt-3"><div class="bar-fill" data-width="68"></div></div>
+                <div style="font-size:0.65rem;color:#7a6e5e;margin-top:3px;">Поширеність: 68%</div>
+            </div>
+            <div class="glass-card">
+                <div style="font-size:0.65rem;text-transform:uppercase;letter-spacing:0.1em;color:#c9922a;font-weight:600;margin-bottom:6px;">🇩🇪 Вундерваффе</div>
+                <div style="font-weight:600;color:#e8e0d0;font-size:0.9rem;margin-bottom:4px;">StG 44</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Перший штурмовий автомат у світі. Прообраз АК-47. Прийнятий у 1943 р. Змінив концепцію бою.</div>
+                <div class="bar-track mt-3"><div class="bar-fill" data-width="55"></div></div>
+                <div style="font-size:0.65rem;color:#7a6e5e;margin-top:3px;">Поширеність: 55%</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: АРТИЛЕРІЯ -->
+<div class="slide slide-4" data-slide="4">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:450px;height:450px;top:-100px;right:-80px;background:#8b5e1a;opacity:0.12;"></div>
+        <div class="blob" style="width:260px;height:260px;bottom:-50px;left:-30px;background:#c9922a;opacity:0.08;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Розділ 2</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:0.4rem;">💣 Артилерія</h2>
+        <p class="reveal" style="font-size:0.85rem;color:#7a6e5e;margin-bottom:1.2rem;">"Бог війни" — артилерія забезпечувала 60–70% втрат на полі бою</p>
+        <div class="gold-line reveal" style="margin-bottom:1rem;"></div>
+        <div class="grid reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="glass-card" style="border-left:3px solid #c9922a;">
+                <div style="font-size:0.65rem;text-transform:uppercase;color:#c9922a;font-weight:600;letter-spacing:0.1em;margin-bottom:6px;">🇩🇪 Flak 88</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:1rem;margin-bottom:6px;">8,8 cm FlaK 18/36</div>
+                <div style="font-size:0.78rem;color:#b8a990;line-height:1.5;">Спочатку зенітна гармата, але стала смертоносним протитанковим знаряддям. Пробивала броню 200 мм. Американці боялися її більше за все.</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #e8c87a;">
+                <div style="font-size:0.65rem;text-transform:uppercase;color:#c9922a;font-weight:600;letter-spacing:0.1em;margin-bottom:6px;">🇷🇺 "Катюша"</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:1rem;margin-bottom:6px;">БМ-13 РСЗО</div>
+                <div style="font-size:0.78rem;color:#b8a990;line-height:1.5;">16 ракет за 7–10 секунд. Залп покривав площу 400×200 м. Психологічний жах для ворога. Вперше — 14 липня 1941 р.</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #c9922a;">
+                <div style="font-size:0.65rem;text-transform:uppercase;color:#c9922a;font-weight:600;letter-spacing:0.1em;margin-bottom:6px;">🇩🇪 Суперзброя</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:1rem;margin-bottom:6px;">Schwerer Gustav</div>
+                <div style="font-size:0.78rem;color:#b8a990;line-height:1.5;">Найбільша гармата у світі. Калібр 800 мм. Снаряд масою 7 тонн. Стріляла на 47 км. Обслуга — 2500 осіб!</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #e8c87a;">
+                <div style="font-size:0.65rem;text-transform:uppercase;color:#c9922a;font-weight:600;letter-spacing:0.1em;margin-bottom:6px;">🇺🇸 Стандарт США</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:1rem;margin-bottom:6px;">M1 Howitzer 105mm</div>
+                <div style="font-size:0.78rem;color:#b8a990;line-height:1.5;">Масова польова гаубиця союзників. Дальність 11 км. Вироблено понад 8 500 одиниць. Надійна та мобільна.</div>
+            </div>
+        </div>
+        <div class="glass-card reveal mt-3" style="display:flex;align-items:center;gap:12px;padding:10px 14px;">
+            <span style="font-size:1.4rem;">📊</span>
+            <div style="font-size:0.78rem;color:#b8a990;">На Другій світовій кожна держава витрачала на артилерію <span style="color:#e8c87a;font-weight:600;">від 40% до 55%</span> загального військового бюджету</div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5: БРОНЕТЕХНІКА -->
+<div class="slide slide-5" data-slide="5">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:380px;height:380px;bottom:-80px;right:-60px;background:#c9922a;opacity:0.1;"></div>
+        <div class="blob" style="width:300px;height:300px;top:-60px;left:-40px;background:#8b5e1a;opacity:0.08;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Розділ 3</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:0.4rem;">🛡️ Бронетехніка</h2>
+        <p class="reveal" style="font-size:0.85rem;color:#7a6e5e;margin-bottom:1rem;">Битва при Курську 1943 — найбільша танкова битва в історії: ~6 000 танків</p>
+        <div class="gold-line reveal"></div>
+        <div class="grid reveal mt-4" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+            <div class="glass-card text-center">
+                <div style="font-size:2rem;margin-bottom:6px;">🇩🇪</div>
+                <div style="font-weight:700;font-size:0.95rem;color:#e8c87a;">Tiger I</div>
+                <div style="font-size:0.7rem;color:#7a6e5e;margin:2px 0 6px;">PzKpfw VI, 1942</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;text-align:left;">Маса: 57 т<br>Броня: 120 мм<br>Гармата: 88 мм<br>Екіпаж: 5 осіб<br>Вироблено: 1 347 шт</div>
+            </div>
+            <div class="glass-card text-center">
+                <div style="font-size:2rem;margin-bottom:6px;">🇷🇺</div>
+                <div style="font-weight:700;font-size:0.95rem;color:#e8c87a;">Т-34</div>
+                <div style="font-size:0.7rem;color:#7a6e5e;margin:2px 0 6px;">обр. 1940–1944</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;text-align:left;">Маса: 30 т<br>Броня: 90 мм<br>Гармата: 76–85 мм<br>Екіпаж: 4 особи<br>Вироблено: ~57 000 шт</div>
+            </div>
+            <div class="glass-card text-center">
+                <div style="font-size:2rem;margin-bottom:6px;">🇺🇸</div>
+                <div style="font-weight:700;font-size:0.95rem;color:#e8c87a;">M4 Sherman</div>
+                <div style="font-size:0.7rem;color:#7a6e5e;margin:2px 0 6px;">Medium Tank, 1942</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;text-align:left;">Маса: 30 т<br>Броня: 76 мм<br>Гармата: 75–76 мм<br>Екіпаж: 5 осіб<br>Вироблено: ~49 000 шт</div>
+            </div>
+        </div>
+        <div class="reveal mt-3" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:0.75rem;background:rgba(201,146,42,0.1);border:1px solid rgba(201,146,42,0.2);border-radius:99px;padding:4px 12px;color:#e8c87a;">🏆 Найкращий баланс — Т-34</div>
+            <div style="font-size:0.75rem;background:rgba(201,146,42,0.1);border:1px solid rgba(201,146,42,0.2);border-radius:99px;padding:4px 12px;color:#e8c87a;">💪 Найпотужніший — M4 Sherman</div>
+            <div style="font-size:0.75rem;background:rgba(201,146,42,0.1);border:1px solid rgba(201,146,42,0.2);border-radius:99px;padding:4px 12px;color:#e8c87a;">📦 Наймасовіший — Tiger I</div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6: АВІАЦІЯ -->
+<div class="slide slide-6" data-slide="6">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:420px;height:420px;top:-90px;right:-70px;background:#c9922a;opacity:0.1;"></div>
+        <div class="blob" style="width:250px;height:250px;bottom:-50px;left:-30px;background:#e8c87a;opacity:0.07;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Розділ 4</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:0.4rem;">✈️ Авіація</h2>
+        <p class="reveal" style="font-size:0.85rem;color:#7a6e5e;margin-bottom:1rem;">Панування у повітрі стало вирішальним фактором перемоги. Битва за Британію: серпень–жовтень 1940 р.</p>
+        <div class="gold-line reveal"></div>
+        <div class="grid reveal mt-4" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="glass-card">
+                <div class="category-tag">🇩🇪 Bfw 109 · Люфтваффе</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:5px;">Messerschmitt Bf 109</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Вироблено: <b style="color:#e8c87a;">~33 000</b> — рекорд серед винищувачів. Швидкість: 640 км/год. Озброєння: 2 кулемети + 20 мм гармата.</div>
+            </div>
+            <div class="glass-card">
+                <div class="category-tag">🇬🇧 Spitfire · Королівські ВПС</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:5px;">Supermarine Spitfire</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Елеганте еліпсоїдне крило. Швидкість: 595 км/год. Символ опору Британії. Вироблено: <b style="color:#e8c87a;">~20 000</b> шт.</div>
+            </div>
+            <div class="glass-card">
+                <div class="category-tag">🇺🇸 B-17 · USAAF</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:5px;">Boeing B-17 Flying Fortress</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Стратегічний бомбардувальник. Висота: 10 000 м. Бомбове навантаження: 2,7 т. 13 кулеметів. Бомбардував Германію вдень.</div>
+            </div>
+            <div class="glass-card">
+                <div class="category-tag">🇩🇪 Реактивна ера</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:5px;">Messerschmitt Me 262</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.5;">Перший реактивний винищувач у бойових діях. Швидкість: <b style="color:#e8c87a;">870 км/год</b>. Значно швидший за союзників. Запізнився — 1944 рік.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 7: ФЛОТ -->
+<div class="slide slide-7" data-slide="7">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:400px;height:400px;bottom:-90px;left:-70px;background:#c9922a;opacity:0.1;"></div>
+        <div class="blob" style="width:280px;height:280px;top:-60px;right:-40px;background:#8b5e1a;opacity:0.08;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Розділ 5</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:0.4rem;">⚓ Військово-морський флот</h2>
+        <p class="reveal" style="font-size:0.85rem;color:#7a6e5e;margin-bottom:1rem;">Битва за Атлантику 1939–1945 — найтриваліша кампанія Другої світової</p>
+        <div class="gold-line reveal"></div>
+        <div class="reveal mt-4" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+            <div class="glass-card" style="border-top:2px solid #c9922a;">
+                <div style="font-size:1.8rem;text-align:center;margin-bottom:8px;">🚢</div>
+                <div style="font-weight:700;color:#e8c87a;font-size:0.9rem;text-align:center;margin-bottom:6px;">Bismarck</div>
+                <div style="font-size:0.72rem;color:#b8a990;line-height:1.5;">🇩🇪 Найбільший лінкор Рейху. Водотоннажність: 50 000 т. Потопив HMS Hood 24.05.1941. Сам затоплений через 3 дні.</div>
+            </div>
+            <div class="glass-card" style="border-top:2px solid #c9922a;">
+                <div style="font-size:1.8rem;text-align:center;margin-bottom:8px;">🤿</div>
+                <div style="font-weight:700;color:#e8c87a;font-size:0.9rem;text-align:center;margin-bottom:6px;">U-Boot</div>
+                <div style="font-size:0.72rem;color:#b8a990;line-height:1.5;">🇩🇪 Підводні човни — головна зброя на морі. Потоплено ~3 500 союзницьких судів. Діяли "вовчими зграями".</div>
+            </div>
+            <div class="glass-card" style="border-top:2px solid #e8c87a;">
+                <div style="font-size:1.8rem;text-align:center;margin-bottom:8px;">⚡</div>
+                <div style="font-weight:700;color:#e8c87a;font-size:0.9rem;text-align:center;margin-bottom:6px;">USS Enterprise</div>
+                <div style="font-size:0.72rem;color:#b8a990;line-height:1.5;">🇺🇸 Авіаносець — "зірка Тихоокеанської кампанії". Брав участь у 20 боях. Нагороджений 20 бойовими зірками.</div>
+            </div>
+        </div>
+        <div class="reveal mt-3 glass-card" style="display:flex;gap:16px;align-items:center;">
+            <div style="text-align:center;flex:1;border-right:1px solid rgba(200,160,80,0.15);padding-right:12px;">
+                <div style="font-size:1.6rem;font-weight:900;color:#e8c87a;" class="stat-glow" data-count="3500">0</div>
+                <div style="font-size:0.65rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.08em;">кораблів потоплено U-Boot</div>
+            </div>
+            <div style="text-align:center;flex:1;border-right:1px solid rgba(200,160,80,0.15);padding-right:12px;">
+                <div style="font-size:1.6rem;font-weight:900;color:#e8c87a;" data-count="784">0</div>
+                <div style="font-size:0.65rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.08em;">U-Boot втрачено</div>
+            </div>
+            <div style="text-align:center;flex:1;">
+                <div style="font-size:1.6rem;font-weight:900;color:#e8c87a;" data-count="28000">0</div>
+                <div style="font-size:0.65rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.08em;">моряків U-Boot загинуло</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 8: ЗМУ -->
+<div class="slide slide-8" data-slide="8">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:500px;height:500px;top:-120px;left:-80px;background:#8b5e1a;opacity:0.13;"></div>
+        <div class="blob" style="width:300px;height:300px;bottom:-60px;right:-50px;background:#c9922a;opacity:0.1;"></div>
+    </div>
+    <div class="content">
+        <div class="slide-badge reveal">Розділ 6</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:0.4rem;">☢️ Зброя масового ураження</h2>
+        <p class="reveal" style="font-size:0.85rem;color:#7a6e5e;margin-bottom:1rem;">Найстрашніша сторінка Другої світової — зброя, яка назавжди змінила людство</p>
+        <div class="gold-line reveal"></div>
+        <div class="grid reveal mt-4" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="glass-card" style="border-left:3px solid #e8c87a;">
+                <div class="category-tag">☢️ Атомна бомба · Манхеттенський проект</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:6px;">Little Boy & Fat Man</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.6;">6 серпня 1945 — Хіросіма (<b style="color:#e8c87a;">Little Boy</b>, уран-235).<br>9 серпня 1945 — Нагасакі (<b style="color:#e8c87a;">Fat Man</b>, плутоній).<br>Загинуло: ~200 000 осіб миттєво.<br>Вартість проекту: $2 млрд (1945 р.).</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #c9922a;">
+                <div class="category-tag">🧪 Хімічна зброя · Заборонена ще 1925</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:6px;">Германія: Зарин, Таббун</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.6;">Синтезовано нові нервово-паралітичні речовини.<br>Гітлер не наказав використати — боявся відповіді союзників.<br>Проте Голокост: <b style="color:#e8c87a;">Циклон Б</b> у таборах смерті.</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #c9922a;">
+                <div class="category-tag">🚀 Ракетна зброя · Vergeltungswaffe</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:6px;">V-1 та V-2 ("Зброя помсти")</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.6;">V-1 — крилата ракета, 640 кг вибухівки.<br>V-2 — перша балістична ракета у світі.<br>Вдарили по Лондону 1944–45 рр.<br>Прообраз космічних ракет (Браун → NASA).</div>
+            </div>
+            <div class="glass-card" style="border-left:3px solid #e8c87a;">
+                <div class="category-tag">🔥 Запалювальна зброя</div>
+                <div style="font-weight:700;color:#e8e0d0;font-size:0.95rem;margin-bottom:6px;">Напалм та вогнемети</div>
+                <div style="font-size:0.75rem;color:#b8a990;line-height:1.6;">США розробили напалм у 1942 р.<br>Використаний у бомбардуваннях Токіо (03.1945): <b style="color:#e8c87a;">100 000 жертв</b> за одну ніч.<br>Радянський РОКС-3: штурм укріплень.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 9: СТАТИСТИКА -->
+<div class="slide slide-9" data-slide="9">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:450px;height:450px;top:-100px;right:-80px;background:#c9922a;opacity:0.12;"></div>
+        <div class="blob" style="width:300px;height:300px;bottom:-70px;left:-50px;background:#8b5e1a;opacity:0.1;"></div>
+        <div class="blob" style="width:200px;height:200px;top:30%;left:50%;background:#e8c87a;opacity:0.07;"></div>
+    </div>
+    <canvas class="pcv" id="pc9"></canvas>
+    <div class="content">
+        <div class="slide-badge reveal">Цифри та факти</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:700;color:#e8c87a;margin-bottom:1rem;">📊 Масштаби виробництва</h2>
+        <div class="gold-line reveal" style="margin-bottom:1rem;"></div>
+        <div class="grid reveal" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;">
+            <div class="glass-card text-center">
+                <div style="font-size:1.8rem;font-weight:900;color:#e8c87a;" class="stat-glow" data-count="303713">0</div>
+                <div style="font-size:0.62rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.07em;margin-top:4px;">літаків зроблено США</div>
+            </div>
+            <div class="glass-card text-center">
+                <div style="font-size:1.8rem;font-weight:900;color:#e8c87a;" data-count="57000">0</div>
+                <div style="font-size:0.62rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.07em;margin-top:4px;">танків Т-34 (СРСР)</div>
+            </div>
+            <div class="glass-card text-center">
+                <div style="font-size:1.8rem;font-weight:900;color:#e8c87a;" data-count="1354">0</div>
+                <div style="font-size:0.62rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.07em;margin-top:4px;">Tiger I (Германія)</div>
+            </div>
+            <div class="glass-card text-center">
+                <div style="font-size:1.8rem;font-weight:900;color:#e8c87a;" data-count="6000000">0</div>
+                <div style="font-size:0.62rem;color:#7a6e5e;text-transform:uppercase;letter-spacing:0.07em;margin-top:4px;">ППШ-41 вироблено</div>
+            </div>
+        </div>
+        <div class="reveal" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:0.75rem;color:#b8a990;min-width:90px;">США (авіація)</div>
+                <div class="bar-track" style="flex:1;"><div class="bar-fill" data-width="100"></div></div>
+                <div style="font-size:0.72rem;color:#e8c87a;min-width:50px;text-align:right;">303 713</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:0.75rem;color:#b8a990;min-width:90px;">СРСР (авіація)</div>
+                <div class="bar-track" style="flex:1;"><div class="bar-fill" data-width="78"></div></div>
+                <div style="font-size:0.72rem;color:#e8c87a;min-width:50px;text-align:right;">157 261</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:0.75rem;color:#b8a990;min-width:90px;">Германія</div>
+                <div class="bar-track" style="flex:1;"><div class="bar-fill" data-width="58"></div></div>
+                <div style="font-size:0.72rem;color:#e8c87a;min-width:50px;text-align:right;">119 307</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <div style="font-size:0.75rem;color:#b8a990;min-width:90px;">Японія</div>
+                <div class="bar-track" style="flex:1;"><div class="bar-fill" data-width="34"></div></div>
+                <div style="font-size:0.72rem;color:#e8c87a;min-width:50px;text-align:right;">76 320</div>
+            </div>
+        </div>
+        <div class="reveal mt-2" style="font-size:0.68rem;color:#7a6e5e;text-align:right;">Джерело: Britannica Military Encyclopedia, 2023</div>
+    </div>
+</div>
+
+<!-- SLIDE 10: ВИСНОВОК -->
+<div class="slide slide-10" data-slide="10">
+    <div class="gradient-mesh">
+        <div class="blob" style="width:500px;height:500px;top:-120px;right:-90px;background:#c9922a;opacity:0.14;"></div>
+        <div class="blob" style="width:340px;height:340px;bottom:-90px;left:-60px;background:#8b5e1a;opacity:0.12;"></div>
+        <div class="blob" style="width:200px;height:200px;top:35%;left:20%;background:#e8c87a;opacity:0.08;"></div>
+    </div>
+    <canvas class="pcv" id="pc10"></canvas>
+    <div class="content text-center">
+        <div style="font-size:88px;margin-bottom:1rem;animation:float 3.5s ease-in-out infinite;">🕊️</div>
+        <div class="slide-badge reveal">Висновок</div>
+        <h2 class="font-display reveal" style="font-size:clamp(1.8rem,4vw,3.2rem);font-weight:900;background:linear-gradient(135deg,#c9922a,#e8c87a,#c9922a);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15;margin-bottom:0.8rem;">Зброя та її наслідки</h2>
+        <p class="reveal" style="font-size:0.9rem;color:#b8a990;max-width:600px;margin:0 auto 1.5rem;line-height:1.7;">Друга світова дала поштовх до неймовірного технологічного стрибка. Реактивна авіація, ракетна техніка, ядерна енергія — все це вийшло з лабораторій воєнного часу. Але ціна — понад <span style="color:#e8c87a;font-weight:700;">70 мільйонів</span> людських жертв.</p>
+        <div class="gold-line reveal" style="max-width:300px;margin:0 auto 1.2rem;"></div>
+        <div class="grid reveal" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:700px;margin:0 auto;">
+            <div class="glass-card" style="padding:10px 8px;">
+                <div style="font-size:1.3rem;">✈️</div>
+                <div style="font-size:0.72rem;color:#e8c87a;font-weight:600;margin-top:4px;">Реактивна авіація</div>
+                <div style="font-size:0.65rem;color:#7a6e5e;">Me 262 → сучасні літаки</div>
+            </div>
+            <div class="glass-card" style="padding:10px 8px;">
+                <div style="font-size:1.3rem;">🚀</div>
+                <div style="font-size:0.72rem;color:#e8c87a;font-weight:600;margin-top:4px;">Ракетна техніка</div>
+                <div style="font-size:0.65rem;color:#7a6e5e;">V-2 → Saturn V → NASA</div>
+            </div>
+            <div class="glass-card" style="padding:10px 8px;">
+                <div style="font-size:1.3rem;">☢️</div>
+                <div style="font-size:0.72rem;color:#e8c87a;font-weight:600;margin-top:4px;">Ядерна ера</div>
+                <div style="font-size:0.65rem;color:#7a6e5e;">Атомна енергетика</div>
+            </div>
+        </div>
+        <p class="reveal mt-4" style="font-size:0.72rem;color:#7a6e5e;letter-spacing:0.1em;text-transform:uppercase;">Вся інформація була взята з офіційних джерел!</p>
+        <p class="reveal mt-4" style="font-size:0.72rem;color:#7a6e5e;letter-spacing:0.1em;text-transform:uppercase;">Дякую за увагу! · Чернишов Михайло · Група П-125 · 2026</p>
+    </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- NAV -->
+<div class="nav-controls">
+    <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+    <div class="slide-dots" id="dots"></div>
+    <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+    <span class="slide-counter" id="counter">1 / 10</span>
+</div>
+
+<script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('counter');
+    for (let i = 1; i <= total; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === 1 ? ' active' : '');
+        d.onclick = () => goToSlide(i);
+        dotsEl.appendChild(d);
+    }
+    function goToSlide(n) {
+        const prev = document.querySelector('.slide.active');
+        const next = document.querySelector('.slide[data-slide="'+n+'"]');
+        if (prev) prev.classList.remove('active');
+        if (next) { next.classList.add('active'); animateSlide(next); }
+        current = n; updateNav();
+    }
+    function changeSlide(d) { let n = current + d; if (n < 1) n = total; if (n > total) n = 1; goToSlide(n); }
+    function updateNav() {
+        document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i + 1 === current));
+        counterEl.textContent = current + ' / ' + total;
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); }
+    });
+    let tx = 0;
+    document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+    document.addEventListener('touchend', e => { const d = tx - e.changedTouches[0].clientX; if (Math.abs(d) > 50) changeSlide(d > 0 ? 1 : -1); });
+
+    function animateSlide(slide) {
+        slide.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transition = 'none';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(18px)';
+            el.offsetHeight;
+            const delay = i * 0.07;
+            el.style.transition = `opacity 0.4s ease ${delay}s, transform 0.4s ease ${delay}s`;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+        animateEffects(slide);
+    }
+
+    function animateEffects(slide) {
+        slide.querySelectorAll('.bar-fill:not(.fi)').forEach((b, i) => {
+            b.classList.add('fi');
+            b.style.width = '0%';
+            b.style.transition = `width 0.6s ease ${i * 0.08}s`;
+            b.offsetHeight;
+            b.style.width = (b.dataset.width || 0) + '%';
+        });
+        slide.querySelectorAll('[data-count]:not(.cntd)').forEach(el => {
+            el.classList.add('cntd');
+            const target = parseInt(el.dataset.count);
+            let cur = 0; const step = target / 50;
+            const t = setInterval(() => {
+                cur += step;
+                if (cur >= target) { cur = target; clearInterval(t); }
+                el.textContent = Math.round(cur).toLocaleString();
+            }, 28);
+        });
+    }
+
+    function initParticles(canvas, opts) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
+        const count = opts.count || 45;
+        const rgb = '201,146,42';
+        let mx = -999, my = -999;
+        const pts = Array.from({length: count}, () => ({
+            x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+            vx: (Math.random()-0.5)*0.28, vy: (Math.random()-0.5)*0.28,
+            size: Math.random()*2+0.7, alpha: Math.random()*0.3+0.08
+        }));
+        canvas.addEventListener('mousemove', e => {
+            const r = canvas.getBoundingClientRect();
+            mx = e.clientX - r.left; my = e.clientY - r.top;
+        });
+        canvas.addEventListener('mouseleave', () => { mx=-999; my=-999; });
+        (function draw() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            pts.forEach(p => {
+                const dx = p.x-mx, dy = p.y-my, dist = Math.sqrt(dx*dx+dy*dy);
+                if (dist < 110) { const f=(110-dist)/110*1.8; p.vx+=(dx/dist)*f*0.08; p.vy+=(dy/dist)*f*0.08; }
+                p.vx*=0.98; p.vy*=0.98; p.x+=p.vx; p.y+=p.vy;
+                if (p.x<0) p.x=canvas.width; if (p.x>canvas.width) p.x=0;
+                if (p.y<0) p.y=canvas.height; if (p.y>canvas.height) p.y=0;
+                ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+                ctx.fillStyle = `rgba(${rgb},${p.alpha})`; ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        })();
+    }
+    initParticles(document.getElementById('pc1'), {count:50});
+    initParticles(document.getElementById('pc9'), {count:30});
+    initParticles(document.getElementById('pc10'), {count:50});
+
+    document.addEventListener('mousemove', e => {
+        document.getElementById('spotlight').style.background =
+            `radial-gradient(550px circle at ${e.clientX}px ${e.clientY}px, rgba(201,146,42,0.055), transparent 40%)`;
+    });
+
+    animateSlide(document.querySelector('.slide.active'));
+</script>
+</body>
+</html>
